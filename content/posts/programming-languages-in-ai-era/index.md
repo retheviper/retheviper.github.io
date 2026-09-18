@@ -1,7 +1,6 @@
 ---
 title: "AI時代には、どんなプログラミング言語が向いているのか"
 date: 2026-09-18
-draft: true
 translationKey: "posts/programming-languages-in-ai-era"
 categories:
   - ai

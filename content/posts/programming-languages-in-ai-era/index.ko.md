@@ -1,7 +1,6 @@
 ---
 title: "AI 시대에는 어떤 프로그래밍 언어가 적합할까"
 date: 2026-09-18
-draft: true
 translationKey: "posts/programming-languages-in-ai-era"
 categories:
   - ai

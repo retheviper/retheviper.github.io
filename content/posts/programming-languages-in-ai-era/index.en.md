@@ -1,7 +1,6 @@
 ---
 title: "Which Programming Languages Suit the AI Era?"
 date: 2026-09-18
-draft: true
 translationKey: "posts/programming-languages-in-ai-era"
 categories:
   - ai
