@@ -101,15 +101,15 @@ I would want to know whether official documentation is available by version, whe
 
 Seen this way, access to the JVM's extensive libraries remains an important advantage for Kotlin. Even when AI writes the code, being able to satisfy a requirement with an existing library still has value.
 
-## What I Really Want to Know Is the Total Cost of Completion
+## A Total Cost Comparison I Would Like to Try Someday
 
-Within the sources I checked, I did not find an answer that compares building the same application in Kotlin, Rust, Go, Python, and similar languages while measuring both development cost and the performance of the finished application.
+Within the sources I checked, I did not find an answer that compares building the same application in Kotlin, Rust, Go, Python, and similar languages while measuring both development cost and the performance of the finished application. That makes this an experiment I would like to try myself someday.
 
-For example, what if we provided the same API specification, database schema, and authorization rules, then asked for implementations in Kotlin + Ktor, Java + Spring, Rust + Axum, Go + Gin, Python + FastAPI, and TypeScript + NestJS?
+For example, I would like to have AI build a small application with the same API specification, database schema, and authorization rules in a few different stacks, then compare the results. Possible candidates include Kotlin + Ktor, Java + Spring, Rust + Axum, Go + Gin, Python + FastAPI, and TypeScript + NestJS.
 
-We would align the model, agent, settings, token and time limits, and available reference material, while pinning each stack's versions. We would then use the same acceptance tests and run multiple trials. The result would be a comparison of stacks, including their frameworks and libraries. I would keep that purpose separate from an experiment intended to isolate the effect of the language alone.
+If I run this experiment, I would want to align the model, agent, settings, token and time limits, and available reference material, while pinning each stack's versions. Running several trials with the same acceptance tests could also show how much the results vary. What I would want to learn is how the stacks differ, including their frameworks and libraries. I would keep that purpose separate from an experiment intended to isolate the effect of the language alone.
 
-At a minimum, I would want to measure the following:
+If I get the chance to try it, I would like to record the following together:
 
 | Area | What I want to check |
 |---|---|
@@ -119,7 +119,7 @@ At a minimum, I would want to measure the following:
 | Handling change | Regressions from new requirements or bug fixes, human review effort |
 | Runtime performance | Startup time, memory, throughput, and p95/p99 latency under the same load |
 
-I would include failed attempts in the record. A stack that is cheap only when it succeeds is troublesome if it rarely reaches completion. We also cannot know the exact number of bugs that tests failed to detect, so defects found through separate tests and review would be a more practical metric.
+In that experiment, I would include failed attempts in the record too. A stack that is cheap only when it succeeds is troublesome if it rarely reaches completion. We also cannot know the exact number of bugs that tests failed to detect, so defects found through separate tests and review would be a more practical metric.
 
 As an example of reporting success alongside cost, [Artificial Analysis's Coding Agent Index](https://artificialanalysis.ai/methodology/coding-agents-benchmarking) reports token usage, API cost, and execution time alongside pass@1. It compares agents, but I would want to bring the same perspective to a stack comparison.
 
@@ -131,7 +131,7 @@ Before looking into this, I thought languages with strong runtime performance an
 
 But the results I found did not let me pick one optimal language for the AI era. Writing a small function, fixing an existing issue, and completing an application need separate evaluations. The Rust and Java results are interesting without being enough to settle the question.
 
-What I want to pay more attention to is the cost of verifying AI-generated work, correcting its mistakes, and handling later changes. Expressiveness, the compiler, the ecosystem, and human understanding should all matter throughout that process.
+Someday, I would like to see for myself how much the total cost of verifying AI-generated work, correcting its mistakes, and handling later changes varies between stacks. Expressiveness, the compiler, the ecosystem, and human understanding should all matter throughout that process.
 
 My reasons for liking Kotlin still hold. I do think some of them carry a different weight once AI takes on implementation. I want to keep enjoying the language I like while also comparing technologies from this perspective the next time I choose a stack.
 
