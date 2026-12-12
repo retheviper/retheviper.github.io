@@ -1,7 +1,6 @@
 ---
 title: "AI時代にも、サービスごとに専用のUIが必要なのか"
 date: 2026-12-12
-draft: true
 translationKey: "posts/ai-and-service-interfaces"
 categories:
   - ai

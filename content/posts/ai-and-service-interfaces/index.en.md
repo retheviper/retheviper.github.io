@@ -1,7 +1,6 @@
 ---
 title: "In the AI era, does every service still need its own UI?"
 date: 2026-12-12
-draft: true
 translationKey: "posts/ai-and-service-interfaces"
 categories:
   - ai
