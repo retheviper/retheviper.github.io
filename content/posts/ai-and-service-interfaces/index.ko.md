@@ -17,29 +17,31 @@ tags:
 
 요즘은 AI 커넥터를 이용해 한곳에서 여러 서비스를 쓰는 일이 늘었습니다. 자료를 찾거나 일정을 확인할 때마다 앱을 따로 열어 메뉴를 찾는 일이 줄었습니다. 그렇게 쓰는 데 익숙해지다 보니, 서비스를 이용할 때마다 그 서비스의 전용 화면을 열어야 할 일이 얼마나 될까 하는 생각이 들었습니다.
 
-이전에도 AI가 웹 앱을 조작하게 되면 서버에 어떤 책임을 둬야 할지 쓴 적이 있습니다. 이번에는 쓰는 사람의 입장에서 생각해 보려고 합니다. AI에게 화면을 만들어 달라고 할 수 있게 된 것과, 사용자가 서비스마다 조작법을 익힐 필요가 줄어드는 건 서로 다른 변화입니다. 개인적으로 궁금한 건 후자입니다. [AI 시대의 웹 앱 개발은 어떻게 달라질까](../web-app-development-in-ai-era/)
+「[AI 시대의 웹 애플리케이션 개발은 어떻게 바뀔까](../web-app-development-in-ai-era/)」에서는 AI가 웹 앱을 조작하게 되면 서버에 어떤 책임을 둬야 할지 썼습니다. 이번에는 쓰는 사람의 입장에서 생각해 보려고 합니다. AI에게 화면을 만들어 달라고 할 수 있게 된 것과, 사용자가 서비스마다 조작법을 익힐 필요가 줄어드는 건 서로 다른 변화입니다. 개인적으로 궁금한 건 후자입니다.
 
 ## CRUD는 정형화되고 화면은 진화했다
 
-몇 년 전만 해도 웹 앱의 백엔드라고 하면 테이블마다 등록, 조회, 수정, 삭제 API를 한 벌씩 만드는 일을 떠올릴 때가 많았습니다. 프론트엔드의 필요에 맞춰 기존 API의 결과를 모아주는 BFF(Backend for Frontend)도 있습니다. Supabase로 데이터베이스 스키마에서 REST API를 생성하거나, MySQL REST Service로 선택한 데이터베이스 객체를 REST로 공개할 수도 있게 되면서, 정형화된 데이터 접근을 위해 직접 작성할 코드는 줄었습니다. [BFF](https://samnewman.io/patterns/architectural/bff/) · [Supabase Data REST API](https://supabase.com/docs/guides/api) · [MySQL REST Service](https://dev.mysql.com/doc/dev/mysql-rest-service/latest/restApi.html)
+몇 년 전만 해도 웹 앱의 백엔드라고 하면 테이블마다 등록, 조회, 수정, 삭제 API를 한 벌씩 만드는 일을 떠올릴 때가 많았습니다. 프론트엔드의 필요에 맞춰 기존 API의 결과를 모아주는 [BFF(Backend for Frontend)](https://samnewman.io/patterns/architectural/bff/)도 있습니다. [Supabase](https://supabase.com/docs/guides/api)로 데이터베이스 스키마에서 REST API를 생성하거나, [MySQL REST Service](https://dev.mysql.com/doc/dev/mysql-rest-service/latest/restApi.html)로 선택한 데이터베이스 객체를 REST로 공개할 수도 있게 되면서, 정형화된 데이터 접근을 위해 직접 작성할 코드는 줄었습니다.
 
-그사이 프론트엔드에서는 사람이 처음에 무엇을 보고, 어떻게 조작하고, 언제 그 결과를 받는지를 두고 많은 고민이 쌓였습니다. Node.js가 V8을 이용해 브라우저 밖에서도 JavaScript를 실행할 수 있게 한 것은 생태계가 커진 이유 중 하나입니다. 브라우저에서 더 쓰기 편한 앱을 만들려는 수요도 그 성장에 한몫했다고 봅니다. 정적 페이지에서 SPA로 관심이 옮겨갔다가, 오늘날의 프레임워크에서 서버 사이드 렌더링(SSR)이 다시 주목받은 흐름에도 같은 고민이 담겨 있습니다. 페이지를 열었을 때 내용이 나타나기까지 걸리는 시간과 그 이후의 매끄러운 조작을 어떻게 양립시킬 것인가 하는 문제입니다. [Node.js 소개](https://nodejs.org/learn/getting-started/introduction-to-nodejs) · [Rendering on the Web](https://web.dev/articles/rendering-on-the-web)
+그사이 프론트엔드에서는 사람이 처음에 무엇을 보고, 어떻게 조작하고, 언제 그 결과를 받는지를 두고 많은 고민이 쌓였습니다. [Node.js](https://nodejs.org/learn/getting-started/introduction-to-nodejs)가 V8을 이용해 브라우저 밖에서도 JavaScript를 실행할 수 있게 한 것은 생태계가 커진 이유 중 하나입니다. 브라우저에서 더 쓰기 편한 앱을 만들려는 수요도 그 성장에 한몫했다고 봅니다. 정적 페이지에서 SPA로 관심이 옮겨갔다가, 오늘날의 프레임워크에서 [서버 사이드 렌더링(SSR)](https://web.dev/articles/rendering-on-the-web)이 다시 주목받은 흐름에도 같은 고민이 담겨 있습니다. 페이지를 열었을 때 내용이 나타나기까지 걸리는 시간과 그 이후의 매끄러운 조작을 어떻게 양립시킬 것인가 하는 문제입니다.
 
 ## 내가 하려는 일과 화면이 요구하는 일
 
 예를 들어 제가 인터넷 뱅킹에서 하려는 일은 대개 잔고를 보고, 입출금 내역을 확인하고, 필요하면 송금하는 정도입니다. 실제로는 어느 메뉴에서 계좌를 고르고 어느 화면에서 기간을 지정하는지 기억해야 합니다. 잔고만 확인하려는 날에도 대출이나 투자 상품 안내가 있는 화면을 거칩니다. 웹 페이지나 유튜브의 광고가 번거롭게 느껴지는 것도 읽을 글이나 볼 영상에 도달하는 과정에 서비스 쪽의 목적이 끼어들기 때문일 겁니다.
 
+실제로 어느 웹사이트의 광고가 번거롭고 검색 화면도 쓰기 불편해서, 그 사이트 전용 데스크톱 앱을 직접 만든 적이 있습니다. 프론트엔드가 서버에 어떤 검색 조건을 보내고 어떤 데이터를 돌려받는지 파악하고 나니, 그 데이터를 바탕으로 검색 흐름과 결과를 보여주는 방식을 제가 쓰기 편하게 바꿀 수 있었습니다. 같은 서비스라도 쓰는 경험은 이렇게 달라질 수 있다는 걸 겪고 나니, 서비스를 쓸 때마다 그쪽에서 마련한 화면을 꼭 거쳐야 하는지 더 궁금해졌습니다.
+
 화면을 만드는 쪽에서는 많은 사람이 같은 기능을 찾아 쓸 수 있고, 조작하면 무슨 일이 일어날지 예상할 수 있게 하면서, 사업상의 요구도 충족해야 합니다. 사용자가 대시보드를 재배치하거나, 불편을 개선한 다른 앱을 고르는 방법은 예전부터 있었습니다. 다만 대시보드를 바꾸려면 그 조작법부터 알아야 하고, 쓰기 편한 다른 앱도 결국 누군가가 미리 예상한 사용 방식에 맞춰 만들어집니다.
 
-커넥터를 쓰면서 재미있다고 느낀 건 처음부터 ‘무엇을 하고 싶은지’ 말할 수 있다는 점입니다. MCP(Model Context Protocol) 같은 방식으로 기능을 도구로 공개해 두면, AI는 화면에서 버튼을 찾는 과정 없이 그 기능을 호출할 수 있습니다. 여러 서비스에 걸친 일도 한곳에서 시작할 수 있습니다. [MCP 도구 명세](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+커넥터를 쓰면서 재미있다고 느낀 건 처음부터 ‘무엇을 하고 싶은지’ 말할 수 있다는 점입니다. [MCP(Model Context Protocol)](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) 같은 방식으로 기능을 도구로 공개해 두면, AI는 화면에서 버튼을 찾는 과정 없이 그 기능을 호출할 수 있습니다. 여러 서비스에 걸친 일도 한곳에서 시작할 수 있습니다.
 
 ## 할 일에 맞춰 화면이 나타난다면
 
 “지난달 입출금 내역을 보여줘”라고 했을 때, 금액 하나만 알고 싶다면 짧은 답이면 충분합니다. 거래를 한 건씩 확인하려면 정렬과 필터가 있는 표가 더 편할 겁니다. 조회 기간을 바꿀 때마다 AI에게 다시 부탁하는 것보다 그 자리에서 날짜를 조작할 수 있는 편이 자연스럽습니다. 대화로 시작하더라도, 그 안에서 무엇을 보여줄지는 하려는 일에 맞춰 정할 수 있습니다.
 
-이 대목에서 찾아본 것이 생성형 UI(Generative UI) 연구입니다. ACL 2026 Findings에 실린 「Generative Interfaces for Language Models」는 사용자 요청에 맞춰 조작 가능한 UI를 생성하고 기존 채팅 방식과 비교합니다. Google Research의 「Self-Evolving Systems」에서는 참가자 72명이 디지털 뱅킹 프로토타입을 비교했습니다. 주관적 사용성 척도인 SUS 점수는 고정형 UI에서 53.96, 적응형 생성 UI에서 84.38이었습니다. 특정 프로토타입에서 얻은 결과지만, 같은 서비스에서도 그때 하려는 일에 맞춰 화면을 구성할 가치가 있어 보입니다. [Generative Interfaces for Language Models](https://aclanthology.org/2026.findings-acl.74/) · [Self-Evolving Systems](https://research.google/pubs/self-evolving-systems-moving-beyond-deterministic-interfaces-to-adaptive-generative-interfaces/)
+이 대목에서 찾아본 것이 생성형 UI(Generative UI) 연구입니다. ACL 2026 Findings에 실린 「[Generative Interfaces for Language Models](https://aclanthology.org/2026.findings-acl.74/)」는 사용자 요청에 맞춰 조작 가능한 UI를 생성하고 기존 채팅 방식과 비교합니다. Google Research의 「[Self-Evolving Systems](https://research.google/pubs/self-evolving-systems-moving-beyond-deterministic-interfaces-to-adaptive-generative-interfaces/)」에서는 참가자 72명이 디지털 뱅킹 프로토타입을 비교했습니다. 주관적 사용성 척도인 SUS 점수는 고정형 UI에서 53.96, 적응형 생성 UI에서 84.38이었습니다. 특정 프로토타입에서 얻은 결과지만, 같은 서비스에서도 그때 하려는 일에 맞춰 화면을 구성할 가치가 있어 보입니다.
 
-화면을 제공하는 방법은 여러 가지입니다. MCP Apps에서는 서비스가 준비한 폼이나 차트를 대화 안에 표시할 수 있습니다. A2UI처럼 AI가 표시할 내용과 구성을 지정하고 클라이언트가 미리 등록된 컴포넌트로 그리는 방식도 있습니다. 송금할 계좌와 금액을 확인하는 부분은 익숙한 형식으로 두면서, 그 앞에는 지금 하려는 일에 필요한 정보를 배치할 수 있습니다. [MCP Apps](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/) · [A2UI](https://a2ui.org/)
+화면을 제공하는 방법은 여러 가지입니다. [MCP Apps](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/)에서는 서비스가 준비한 폼이나 차트를 대화 안에 표시할 수 있습니다. [A2UI](https://a2ui.org/)처럼 AI가 표시할 내용과 구성을 지정하고 클라이언트가 미리 등록된 컴포넌트로 그리는 방식도 있습니다. 송금할 계좌와 금액을 확인하는 부분은 익숙한 형식으로 두면서, 그 앞에는 지금 하려는 일에 필요한 정보를 배치할 수 있습니다.
 
 ## 접점이 늘어나면 백엔드가 맡을 일이 뚜렷해진다
 
@@ -47,7 +49,7 @@ AI에게 코드를 작성하게 하면 내가 보고 싶은 항목만 모아둔 
 
 AI는 “지난달과 같은 사람에게 보내줘”라는 말에서 송금 대상 후보를 찾는 데 쓸 수 있습니다. 같은 요청에서도 추론 결과는 달라질 수 있습니다. 금액과 받는 계좌가 이미 확정됐다면 정해진 처리를 바로 호출하는 편이 대기 시간을 줄입니다. AI가 작성한 코드라도 실행할 때는 서비스가 확정된 입력을 검증하고 트랜잭션으로 상태를 갱신한 뒤 결과를 반환할 수 있습니다. 어느 접점에서 요청하든 같은 규칙이 적용되는 것이 사용자에게는 일관된 경험입니다.
 
-그래서 백엔드가 어떤 기능을 공개하느냐가 중요해집니다. ‘잔고를 조회한다’, ‘송금 내용을 확인한다’, ‘확정된 송금을 실행한다’처럼 기능의 의미가 분명하면 은행 앱과 AI가 같은 처리를 이용할 수 있습니다. AI가 호출하고 조합할 수 있는 기능을 설계의 중심에 둔다는 발상은 「From Human Interfaces to Agent Interfaces」에서도 다룹니다. CRUD 구현이 정형화되어도, 공유 데이터와 처리에 어떤 규칙을 적용할지는 서비스가 정할 일입니다. [From Human Interfaces to Agent Interfaces](https://arxiv.org/abs/2603.20300)
+그래서 백엔드가 어떤 기능을 공개하느냐가 중요해집니다. ‘잔고를 조회한다’, ‘송금 내용을 확인한다’, ‘확정된 송금을 실행한다’처럼 기능의 의미가 분명하면 은행 앱과 AI가 같은 처리를 이용할 수 있습니다. AI가 호출하고 조합할 수 있는 기능을 설계의 중심에 둔다는 발상은 「[From Human Interfaces to Agent Interfaces](https://arxiv.org/abs/2603.20300)」에서도 다룹니다. CRUD 구현이 정형화되어도, 공유 데이터와 처리에 어떤 규칙을 적용할지는 서비스가 정할 일입니다.
 
 ## 마치며
 
