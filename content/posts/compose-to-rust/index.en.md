@@ -93,12 +93,20 @@ I wonder how many things like this we’ve overlooked in codebases that have bee
 
 ## Closing thoughts
 
+In [Which Programming Languages Suit the AI Era?](../programming-languages-in-ai-era/), I wrote that the cost of learning a language would probably matter less when choosing one. Having ported an entire app, I’m more convinced of that than ever.
+
+In the past, even to display a single image, I’d have started by looking into which Rust library to use. Then I’d have gone through the documentation to see what APIs it offered, what the library took care of for me, and which errors I’d have to handle myself.
+
+This time I barely had to look any of that up. In persistent mode, the AI even checked its work against the original app and made adjustments on its own. By the time it had reproduced most of the features and UI, I was surprised by how few decisions I’d had to make myself.
+
+Looking back, part of the reason I made so few decisions was that the AI was making them for me. I’d asked for “the same features” in my prompt, and the AI took that to mean it was fine to rebuild the library in a new database. If both screens show the same grid of images, no amount of comparing screenshots will tell me whether I can keep using yesterday’s database.
+
 [GPUI is still pre-1.0](https://gpui.rs/docs/reference/versioning/). It’s a relatively new framework, so the model may have had fewer examples to learn from. That’s speculation on my part. I do know I could have been clearer up front about compatibility with existing data.
+
+The repeated image loads and the crashes while scrolling, on the other hand, came down to when the implementation released images in GPUI. I was comparing two apps that differed in language, framework, and implementation. That makes it hard to choose a language on the strength of the CPU and memory figures alone.
 
 It feels great to have a window open right away without waiting for the JVM to start. Once I’m looking through images, though, there are still plenty of times when the Compose app feels faster. I also found it easier to get the Compose app to a point where I could rely on it. Getting this Rust version running on Windows will probably take another round of trial and error. The Compose app runs even on Linux, and I can’t recall making any major adjustments for it.
 
-In [Which Programming Languages Suit the AI Era?](../programming-languages-in-ai-era/), I wrote that the cost of learning a language would probably matter less when choosing one. Having ported an entire app, I’m more convinced of that than ever. Does that leave us free to pick a language by comparing CPU and memory usage? I still don’t think it’s that simple.
-
-Between opening this app and closing it, I wait for it to start exactly once. I’ve lost count of how many times I scroll back up for another look at an image.
+This time, whenever something seemed off, I could open the original app and try the same thing. Even then, I found plenty of differences and omissions. Starting from scratch, I’d also have to decide what the correct behavior should be. If I’d stopped at checking that images appeared in the list, I’d have missed the flicker during downloads and the crashes while scrolling. Next time I build an app from scratch, I’d like to think through which actions to try together on the systems I’ll actually use, and spend more time testing those combinations before I settle on a language and framework.
 
 See you next time!
