@@ -36,7 +36,7 @@ tags:
 
 메모리 쪽도 목록에 표시할 이미지를 필요한 해상도까지만 줄여서 보관하거나 뷰어를 닫으면 페이지 캐시를 비우는 식으로 손을 봤습니다. 다만 이미지를 매번 디코딩할 수도 없는 노릇이니 어느 정도는 메모리에 올려 두고 싶습니다. 그렇다면 이미지를 위해 쓰는 메모리는 그대로 두고 JVM을 돌리는 데 드는 만큼을 덜어 내면 얼마나 달라질까 싶었습니다.
 
-[Discord가 읽음 상태를 관리하는 서비스를 Go에서 Rust로 이식한 이야기](https://discord.com/blog/why-discord-is-switching-from-go-to-rust)나 [Amazon S3에서 요청 처리 중 성능이 중요한 부분을 조금씩 Rust로 다시 쓰고 있다는 이야기](https://aws.amazon.com/jp/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/)를 읽고 제 앱으로도 한번 해 보고 싶었습니다. 마침 [GPT-6.3 Astra가 출시되면서 Codex에 Persistent 모드가 추가](https://openai.com/index/introducing-gpt-6-3-astra/)되기도 해서, 기존 앱과 동등한 기능과 사용성을 목표로 이식하고 벤치마크를 해 보기로 했습니다.
+[Discord가 데스크톱 앱을 Rust로 다시 써서 Phoenix라는 이름으로 얼리 액세스에 공개한 이야기](https://discord.com/blog/discord-patch-notes-december-14-2026)나 [Amazon S3에서 요청 처리 중 성능이 중요한 부분을 조금씩 Rust로 다시 쓰고 있다는 이야기](https://aws.amazon.com/jp/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/)를 읽고 제 앱으로도 한번 해 보고 싶었습니다. 마침 [GPT-6.3 Astra가 출시되면서 Codex에 Persistent 모드가 추가](https://openai.com/index/introducing-gpt-6-3-astra/)되기도 해서, 기존 앱과 동등한 기능과 사용성을 목표로 이식하고 벤치마크를 해 보기로 했습니다.
 
 ## 어디까지 같아야 이식한 걸까
 

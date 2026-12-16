@@ -36,7 +36,7 @@ tags:
 
 メモリの方も、一覧に表示する画像を必要な解像度まで縮小したり、ビューアを閉じたらページのキャッシュを解放したりしました。ただ、画像を毎回デコードするのも困るので、ある程度はメモリに持っておきたいです。では、画像のために使うメモリは残したまま、JVMを動かす分を省けたらどれくらい変わるでしょうか。
 
-[Discordが既読状態を管理するサービスをGoからRustに移植した話](https://discord.com/blog/why-discord-is-switching-from-go-to-rust)や、[Amazon S3でリクエスト処理のうち性能が重要な部分を徐々にRustで書き直している話](https://aws.amazon.com/jp/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/)を読んで、自分のアプリでも一度やってみたいと思っていました。ちょうど[GPT-6.3 AstraとともにCodexにPersistentモードが追加された](https://openai.com/index/introducing-gpt-6-3-astra/)ので、既存のアプリと同等の機能と使い勝手を目指して移植し、ベンチマークを取ってみることにしました。
+[DiscordがデスクトップアプリをRustで書き直し、Phoenixとして先行公開した話](https://discord.com/blog/discord-patch-notes-december-14-2026)や、[Amazon S3でリクエスト処理のうち性能が重要な部分を徐々にRustで書き直している話](https://aws.amazon.com/jp/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/)を読んで、自分のアプリでも一度やってみたいと思っていました。ちょうど[GPT-6.3 AstraとともにCodexにPersistentモードが追加された](https://openai.com/index/introducing-gpt-6-3-astra/)ので、既存のアプリと同等の機能と使い勝手を目指して移植し、ベンチマークを取ってみることにしました。
 
 ## どこまで同じなら移植したことになるか
 

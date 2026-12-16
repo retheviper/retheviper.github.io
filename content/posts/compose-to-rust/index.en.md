@@ -36,7 +36,7 @@ I started with the Compose app. I had SQLite and Compose initialize in parallel 
 
 I also started keeping images at just the resolution needed for the list and clearing the page cache when I closed the viewer. Still, I wanted to keep some images in memory so I wouldn’t have to decode them every time. How much could I save if I kept that memory for the images and did away with the overhead of running the JVM?
 
-I’d read about [Discord porting its Read States service from Go to Rust](https://discord.com/blog/why-discord-is-switching-from-go-to-rust) and [Amazon S3 gradually rewriting performance-critical parts of its request path in Rust](https://aws.amazon.com/jp/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/). I’d been wanting to try it with my app. Just then, [GPT-6.3 Astra brought persistent mode to Codex](https://openai.com/index/introducing-gpt-6-3-astra/), so I decided to see if I could match the features and usability of the existing app and benchmark the two versions.
+I’d read about [Discord’s early access release of Phoenix, a Rust rewrite of its desktop app](https://discord.com/blog/discord-patch-notes-december-14-2026) and [Amazon S3 gradually rewriting performance-critical parts of its request path in Rust](https://aws.amazon.com/jp/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/). I’d been wanting to try it with my app. Just then, [GPT-6.3 Astra brought persistent mode to Codex](https://openai.com/index/introducing-gpt-6-3-astra/), so I decided to see if I could match the features and usability of the existing app and benchmark the two versions.
 
 ## How much has to stay the same?
 
