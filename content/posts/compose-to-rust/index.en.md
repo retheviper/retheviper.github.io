@@ -56,7 +56,11 @@ Removing an image from the app’s cache left its GPU texture in GPUI. My implem
 
 Of course, discarding images the moment they went off screen meant reading them from disk again when I scrolled back up. That’s when I realized how often I scroll back up for another look at an image.
 
-I kept recently displayed images around and then raised the thumbnail cache limit from 32 MiB to 160 MiB. After scrolling down 20 rows and back, the app went from reusing three of the six thumbnails to reusing all six. It uses more memory, and I much prefer it this way.
+So I started keeping recently displayed images in the cache for a while. The Rust app felt much faster, but it also started crashing a lot. Sometimes I’d be scrolling through the browser. Other times I’d just be sitting there waiting for the thumbnails to appear when the window would suddenly disappear.
+
+Using the crash logs, I reproduced the problem. When an image scrolled off screen and the app kept it in the cache, the code could try to release the same Metal texture more than once. While the thumbnails were loading, the screen updated as each image came in, even if I didn’t touch a thing. That explained why the app could crash while I was just waiting. After I changed when the app released the textures, I could no longer reproduce the crash with the same steps.
+
+Later, I raised the thumbnail cache limit from 32 MiB to 160 MiB. After scrolling down 20 rows and back, the app went from reusing three of the six thumbnails to reusing all six. It uses more memory, and I much prefer it this way.
 
 The thumbnails flickering during downloads had another cause. When I downloaded several images, each new file changed the folder’s modification time. The library took that as a reason to reread even the first image, which had long since finished downloading. I changed it to check whether the source file for the thumbnail itself had changed.
 
