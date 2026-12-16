@@ -1,7 +1,6 @@
 ---
 title: "Compose로 만든 데스크톱 앱을 Rust로 이식해 봤다"
 date: 2026-12-16
-draft: true
 translationKey: "posts/compose-to-rust"
 categories:
   - rust

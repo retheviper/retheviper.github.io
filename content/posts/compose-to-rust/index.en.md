@@ -1,7 +1,6 @@
 ---
 title: "Porting My Compose Desktop App to Rust"
 date: 2026-12-16
-draft: true
 translationKey: "posts/compose-to-rust"
 categories:
   - rust
