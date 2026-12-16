@@ -16,9 +16,11 @@ tags:
   - benchmark
 ---
 
-I ported a desktop app I use to Rust because I wanted it to use less memory. After using the port for a while, I ended up raising the memory limit for its thumbnail cache from 32 MiB to 160 MiB.
+I have a desktop app I built for my own use. These days I’ve been adding to it little by little with the help of AI.
 
-I wrote the app myself, so I thought I had a pretty good idea of how I used it. I’d scroll down a little, think better of it, and scroll back up for another look at an image. I had no idea how often I did that until I had to wait for the images to load all over again every time I went back.
+I’ve been quite happy using it day to day, though I’d always noticed that it took a beat to open. Then one day I happened to check Activity Monitor and saw that this one app was using nearly 3 GB of memory. Even for an app that handles images, did it really need that much?
+
+I decided to see how much I could cut down on both startup time and memory use. This is a record of how that went.
 
 ## Why I chose Compose in the first place
 
@@ -27,8 +29,6 @@ As I mentioned in [an earlier post](../ai-and-service-interfaces/), there’s an
 This was back when I was still writing the code myself. I knew Kotlin well, I was curious about [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/), and I wanted to use the app on both Mac and Windows. That’s how I settled on Compose.
 
 All I wanted at first was a way to download images in batches. Then I thought it would be nice to look at the images I’d just downloaded, so I added a viewer. At that point, opening a separate web browser just to pick out images to download started to feel like a chore, so I added a browser too. As I used the app, I kept adding things I wanted, including library management, automatic updates, favorite searches, and filters.
-
-I’m pretty happy with how the app works. Two things kept bothering me, though. There was a short wait every time I launched it, and whenever I happened to open Activity Monitor, I’d notice just how much memory it was using.
 
 ## How much difference would it make to leave out the JVM?
 
@@ -54,7 +54,9 @@ Each time I scrolled through the same list in the Rust app, memory usage went up
 
 Removing an image from the app’s cache left its GPU texture in GPUI. My implementation needed an explicit call to `drop_image()`. With that change, Metal allocations held steady at 123 MiB across all three passes.
 
-Of course, discarding images the moment they went off screen meant reading them from disk again when I scrolled back up. That’s how I ended up where I started this post. I kept recently displayed images around and then raised the cache limit. After scrolling down 20 rows and back, the app went from reusing three of the six thumbnails to reusing all six. It uses more memory, and I much prefer it this way.
+Of course, discarding images the moment they went off screen meant reading them from disk again when I scrolled back up. That’s when I realized how often I scroll back up for another look at an image.
+
+I kept recently displayed images around and then raised the thumbnail cache limit from 32 MiB to 160 MiB. After scrolling down 20 rows and back, the app went from reusing three of the six thumbnails to reusing all six. It uses more memory, and I much prefer it this way.
 
 The thumbnails flickering during downloads had another cause. When I downloaded several images, each new file changed the folder’s modification time. The library took that as a reason to reread even the first image, which had long since finished downloading. I changed it to check whether the source file for the thumbnail itself had changed.
 
