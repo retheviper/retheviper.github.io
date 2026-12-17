@@ -14,7 +14,11 @@
 {{- $title := partialCached "data/title" . .RelPermalink -}}
 <title>{{ $title }}</title>
 
-<link rel='canonical' href='{{ .Permalink }}'>
+{{- $canonical := .Permalink -}}
+{{- if and (in (slice "home" "section" "taxonomy" "term") .Kind) .Paginator.HasPrev -}}
+    {{- $canonical = .Paginator.URL | absURL -}}
+{{- end -}}
+<link rel='canonical' href='{{ $canonical }}'>
 
 {{- partial "head/style.html" . -}}
 {{- partial "head/script.html" . -}}
